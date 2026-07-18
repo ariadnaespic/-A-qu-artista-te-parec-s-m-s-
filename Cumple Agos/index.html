@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿A qué artista te parecés más?</title>
+    <style>
+        :root {
+            --accent: #00ff66;
+            --bg: #0a0a0a;
+            --card-bg: #161616;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .quiz-container {
+            max-width: 600px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            border: 1px solid #222;
+        }
+        .main-header-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--accent);
+        }
+        .content { padding: 30px; }
+        h1 { font-size: 28px; margin-top: 0; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
+        
+        .question-block { margin-bottom: 40px; }
+        .q-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #333;
+        }
+        .question-text { font-size: 18px; font-weight: bold; margin-bottom: 15px; display: block; }
+        
+        .options label {
+            display: block;
+            background: #222;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+        .options label:hover { background: #2a2a2a; border-color: var(--accent); }
+        input[type="radio"] { display: none; }
+        input[type="radio"]:checked + span { color: var(--accent); font-weight: bold; }
+
+        button {
+            width: 100%;
+            padding: 20px;
+            background: var(--accent);
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #000;
+            margin-top: 20px;
+            text-transform: uppercase;
+        }
+
+        #result-screen { display: none; text-align: center; padding: 40px; }
+        .result-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <img src="https://images.unsplash.com/photo-1493225255756-d9584f8606e9?auto=format&fit=crop&w=800&q=80" class="main-header-img">
+    
+    <div class="content" id="quiz-content">
+        <h1>¿Qué artista sos?</h1>
+        <form id="artistForm">
+            
+            <div class="question-block">
+                <img src="https://images.unsplash.com/photo-1529139572177-393fbf05517b?auto=format&fit=crop&w=800&q=80" class="q-img">
+                <span class="question-text">1. ¿Qué ropa usas todos los días?</span>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="billie"><span>Todo oversize y oscuro o neón</span></label>
+                    <label><input type="radio" name="q1" value="sum41"><span>Bermudas, gorrita para atrás y zapatillas gastadas</span></label>
+                    <label><input type="radio" name="q1" value="avril"><span>Estilo skater, delineador negro y alguna corbata suelta</span></label>
+                    <label><input type="radio" name="q1" value="chevelle"><span>Ropa oscura, tranqui, pero con unas botas pesadas</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <img src="Imágenes/avril lavigne.jpg" class="q-img">
+                <span class="question-text">2. Si armás una banda, ¿qué instrumento agarrás de una?</span>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="billie"><span>Sintetizadores, controladores MIDI y meter altos beats</span></label>
+                    <label><input type="radio" name="q2" value="sum41"><span>La batería, para darle con todo y re rápido</span></label>
+                    <label><input type="radio" name="q2" value="avril"><span>Una viola eléctrica bien al frente</span></label>
+                    <label><input type="radio" name="q2" value="chevelle"><span>Un bajo bien pesado y con distorsión al palo</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=80" class="q-img">
+                <span class="question-text">3. En un concierto, ¿dónde te gustaría más estar?</span>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="billie"><span>Sentado, viviendo la música desde el interior</span></label>
+                    <label><input type="radio" name="q2" value="sum41"><span>En medio de la pista, saltando con todos</span></label>
+                    <label><input type="radio" name="q2" value="avril"><span>Delante del todo, cantando la canción a pleno pulmón</span></label>
+                    <label><input type="radio" name="q2" value="chevelle"><span>Cerca de los amplificadores sintiendo el retumbar de los altavoces</span></label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=80" class="q-img">
+                <span class="question-text">4. ¿Qué tipo de letras de gustan más?</span>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="billie"><span>Letras íntimas sobre salud mental, sueños y metáforas complejas</span></label>
+                    <label><input type="radio" name="q2" value="sum41"><span>Críticas sociales con humor y frustración juvenil</span></label>
+                    <label><input type="radio" name="q2" value="avril"><span>Desahogos personales sobre relaciones, desamor y ser tú mismo</span></label>
+                    <label><input type="radio" name="q2" value="chevelle"><span>Letras abstractas, densas y con mucha fuerza interior</span></label>
+                </div>
+            </div>
+
+            <button type="button" onclick="getResult()">Ver mi resultado</button>
+        </form>
+    </div>
+
+    <div id="result-screen">
+        <h2 id="winner-name"></h2>
+        <img src="" id="winner-img" class="result-img">
+        <p id="winner-desc"></p>
+        <button onclick="location.reload()">Hacer de nuevo</button>
+        <p style="margin-top: 30px; font-size: 12px; color: #666;">¡Gracias por prenderte!</p>
+    </div>
+</div>
+
+<script>
+    function getResult() {
+        const form = document.getElementById('artistForm');
+        const answers = new FormData(form);
+        const scores = { billie: 0, sum41: 0, avril: 0, chevelle: 0 };
+        
+        let answeredCount = 0;
+        for (let entry of answers.values()) {
+            scores[entry]++;
+            answeredCount++;
+        }
+
+        if (answeredCount < 2) {
+            alert("¡Che, respondé todas las preguntas antes de seguir!");
+            return;
+        }
+
+        let winner = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+
+        // PERFILES CON CAMBIO DE TONO ARGENTINO
+        const profiles = {
+            billie: {
+                name: "BILLIE EILISH",
+                img: "Imágenes/Billie_Eilish.webp",
+                desc: "Sos Billie Eilish. Tenés una vibra súper única, un poco misteriosa y bastante melancólica. No te importa lo que digan los demás y rompés todas las reglas de la moda tradicional."
+            },
+            sum41: {
+                name: "SUM 41",
+                img: "Imágenes/sum41.jpg",
+                desc: "Sos Sum 41. Tenés la energía por las nubes y estás para el descontrol y el pogo. Sos re rebelde, directo/a y te tomás la vida con mucho humor."
+            },
+            avril: {
+                name: "AVRIL LAVIGNE",
+                img: "Imágenes/avril lavigne.jpg",
+                desc: "Sos Avril Lavigne. Llevás el espíritu pop-punk de los 2000 en la sangre. Sos re fiel a tu estilo, plantás bandera frente a cualquiera y tenés una actitud re desafiante."
+            },
+            chevelle: {
+                name: "CHEVELLE",
+                img: "Imágenes/chevelle.jpg",
+                desc: "Sos Chevelle. Tu onda es mucho más pesada, intensa y mental. Te cabe el rock alternativo con riffs potentes, las letras profundas y mantener un perfil más bien bajo."
+            }
+        };
+
+        document.getElementById('quiz-content').style.display = 'none';
+        document.querySelector('.main-header-img').style.display = 'none';
+        document.getElementById('result-screen').style.display = 'block';
+
+        document.getElementById('winner-name').innerText = profiles[winner].name;
+        document.getElementById('winner-img').src = profiles[winner].img;
+        document.getElementById('winner-desc').innerText = profiles[winner].desc;
+    }
+</script>
+
+</body>
+</html>
